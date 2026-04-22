@@ -1,4 +1,4 @@
-FROM golang:1.22-alpine AS builder
+FROM golang:1.23-alpine AS builder
 
 RUN apk add --no-cache git
 
@@ -6,7 +6,7 @@ WORKDIR /src
 RUN git clone https://github.com/joohoi/acme-dns.git .
 RUN go build -o acme-dns .
 
-FROM alpine:3.19
+FROM alpine:3.21
 
 WORKDIR /app
 COPY --from=builder /src/acme-dns /usr/local/bin/acme-dns
